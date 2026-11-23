@@ -1709,12 +1709,17 @@ fn e2e_lock_error_reporting() {
     let create = run_br_in_dir(&root, ["create", "Lock test issue"]);
     assert!(create.success, "create failed: {}", create.stderr);
 
-    // Normal operation should report no lock issues
-    let list = run_br_in_dir(&root, ["list", "--json"]);
+    // Normal operation should report no lock issues. A debug build logs at
+    // `beads=debug` by default, and those lines carry the temp-dir path and
+    // words like "blocked", either of which satisfies a bare "lock" substring
+    // match for the wrong reason. Pin the level to `warn`, the level a real
+    // lock problem is reported at, as the shared harness does.
+    let list = run_br_in_dir_with_env(&root, ["list", "--json"], [("RUST_LOG", "beads=warn")]);
     assert!(list.success, "list failed: {}", list.stderr);
     assert!(
         !list.stderr.to_lowercase().contains("lock"),
-        "unexpected lock message in normal operation"
+        "unexpected lock message in normal operation:\n{}",
+        list.stderr
     );
 
     drop(temp_dir);
