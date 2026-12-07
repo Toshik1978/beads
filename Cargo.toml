@@ -96,7 +96,7 @@ serde = { version = "1.0.228", features = ["derive"] }
 # order is fixed either way. Note also that `tests/storage_schema_shape.rs`
 # pins the JSONL field *set* but not the field *order*, so nothing in the suite
 # would catch a recurrence.
-serde_json = { version = "1.0.150", features = ["preserve_order"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
 serde_yml = { package = "serde_norway", version = "0.9.42" }
 
 # HTTP for `br remote`. Blocking on purpose: introducing an async runtime into
